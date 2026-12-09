@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
@@ -9,6 +9,7 @@ import { Icon } from '../shared/ui/icon';
 @Component({
   selector: 'nw-header',
   imports: [RouterLink, RouterLinkActive, Icon],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'menuOpen.set(false)' },
   template: `
@@ -34,6 +35,7 @@ import { Icon } from '../shared/ui/icon';
         </nav>
 
         <div class="flex items-center gap-1.5">
+          <noble-launcher theme="light" label="Noble apps"></noble-launcher>
           <a routerLink="/contact" class="btn btn-primary hidden !min-h-10 sm:inline-flex">Contact us</a>
           <button
             type="button"
