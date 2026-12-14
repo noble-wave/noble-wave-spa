@@ -35,7 +35,8 @@ import { Icon } from '../shared/ui/icon';
         </nav>
 
         <div class="flex items-center gap-1.5">
-          <noble-launcher theme="light" label="Noble apps"></noble-launcher>
+          <!-- The pill header already has space under the button, so use a small offset to keep the panel close to it. -->
+          <noble-launcher theme="light" label="Noble apps" style="--noble-launcher-offset: 2px"></noble-launcher>
           <a routerLink="/contact" class="btn btn-primary hidden !min-h-10 sm:inline-flex">Contact us</a>
           <button
             type="button"
