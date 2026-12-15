@@ -62,6 +62,7 @@ describe('site content', () => {
     expect(urls).toContain('https://play.google.com/store/apps/details?id=com.noblewave.noblesalah');
     expect(urls).toContain('https://rentiva.noble-wave.com/');
     expect(urls).toContain('https://pdf-workshop.noble-wave.com/');
-    expect(urls).toContain('https://github.com/sohail12ali/multi-control-releases/releases/latest');
+    expect(urls).toContain('https://relay.noble-wave.com/');
+    expect(urls).toContain('https://github.com/noble-wave/noble-relay-studio-release-pack/releases/latest');
   });
 });

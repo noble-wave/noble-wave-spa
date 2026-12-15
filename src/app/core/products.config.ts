@@ -245,7 +245,7 @@ export const PRODUCTS: readonly Product[] = [
       { q: 'Do I need an account or the internet?', a: 'No. There is no account and no server. Computers find each other on your local network, and you pair them once with a 6-digit code.' },
       { q: 'Is it secure?', a: 'Computers only talk to the computers you paired, and all traffic is encrypted. Each paired computer has switches for what it may do, such as use the keyboard, send files or ask to see the screen.' },
       { q: 'Can I use it to control a computer over the internet?', a: 'No. Noble Relay works between computers on the same local network. Viewing another computer’s screen is watch-only, and its owner approves each request.' },
-      { q: 'Where do I download it?', a: 'Download the installer for each computer from the Noble Relay releases page on GitHub.' },
+      { q: 'Where do I download it?', a: 'Go to relay.noble-wave.com for the full details and the download. You can also get the latest installer for each computer from the Noble Relay releases page on GitHub.' },
     ],
     glow: '19 120 90',
     screenRatio: 1.6,
@@ -256,7 +256,10 @@ export const PRODUCTS: readonly Product[] = [
       { file: 'relay-4', title: 'Chat between computers', text: 'Message whoever is at another computer, or a group of them. Messages wait for a computer that is offline and arrive when it is back.', alt: 'Noble Relay Chat screen listing two computers, with a new group option' },
       { file: 'relay-5', title: 'See what happened', text: 'A history of who took control, who sent a file or a clipboard, and what permissions blocked. It is kept on your computer only.', alt: 'Noble Relay Activity screen listing events such as took control, sent a file and blocked, with filters' },
     ],
-    links: [{ kind: 'download', label: 'Download for free', url: 'https://github.com/sohail12ali/multi-control-releases/releases/latest' }],
+    links: [
+      { kind: 'web', label: 'See full details', url: 'https://relay.noble-wave.com/' },
+      { kind: 'download', label: 'Download for free', url: 'https://github.com/noble-wave/noble-relay-studio-release-pack/releases/latest' },
+    ],
     screenshots: [
       { file: 'relay-1', alt: 'Noble Relay on a laptop, with the Computers screen and its main features listed beside it' },
       { file: 'relay-2', alt: 'Noble Relay Arrange screen on a laptop: one keyboard, multiple computers' },
