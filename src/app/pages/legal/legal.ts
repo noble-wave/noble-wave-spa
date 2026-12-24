@@ -33,6 +33,7 @@ const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
   headline: ['Privacy', 'Policy'],
   path: '/privacy',
+  updated: 'December 2026',
   other: { label: 'Terms of Service', path: '/terms' },
   highlights: [
     'We only collect what you choose to send us.',
@@ -68,7 +69,8 @@ const PRIVACY: LegalDoc = {
     },
     {
       heading: 'Third-party links and apps',
-      paragraphs: ['This site links to our apps and to services such as Google Play. Those services and apps have their own privacy policies.'],
+      paragraphs: ['This site links to our apps and to services such as Google Play. Those services and apps have their own privacy policies. All our games share one policy.'],
+      action: { label: 'Games Privacy Policy', href: '/games/privacy' },
     },
     {
       heading: 'How long we keep it',
@@ -129,63 +131,84 @@ const TERMS: LegalDoc = {
   ],
 };
 
-/** Privacy policy for the Noble Ludo Android game. Google Play links to this page, so keep its address stable. */
-const LUDO_PRIVACY: LegalDoc = {
-  title: 'Noble Ludo Privacy Policy',
-  headline: ['Noble Ludo', 'Privacy Policy'],
-  path: '/ludo/privacy',
+/** Every game the shared games policy covers. Add a game here before publishing it. */
+const GAMES = [
+  'Noble Ludo',
+  'Noble Snakes & Ladders',
+  'Noble Chess',
+  'Noble Checkers',
+  'Noble Backgammon',
+  'Noble Carrom',
+  'Noble Pool',
+  'Noble Water Sort',
+  'Noble Words',
+] as const;
+
+/** One privacy policy for all our games. Google Play links to this page, so keep its address stable. */
+const GAMES_PRIVACY: LegalDoc = {
+  title: 'Games Privacy Policy',
+  headline: ['Games', 'Privacy Policy'],
+  path: '/games/privacy',
   updated: 'December 2026',
   other: { label: 'website Privacy Policy', path: '/privacy' },
   highlights: [
-    'No account needed.',
-    'Your name, coins and settings are saved on your device.',
-    'The game shows ads from Google AdMob.',
+    'No account needed, and we do not collect your personal information.',
+    'Your progress and settings are saved on your device.',
+    'Games with ads use Google AdMob, which collects some data.',
   ],
-  intro: `This policy explains what information the Noble Ludo Android game uses, how its ads work, and the choices you have.`,
+  intro: `This policy covers all ${SITE.name} mobile games. It explains what they save, how their ads work, and the choices you have.`,
   sections: [
     {
-      heading: 'Who we are',
-      paragraphs: [`Noble Ludo is made by ${SITE.name}, a software company based in ${SITE.location}. You can reach us at ${SITE.email}.`],
+      heading: 'Games this policy covers',
+      paragraphs: [`These games are made by ${SITE.name}, a software company based in ${SITE.location}. This policy applies to each of them:`],
+      list: GAMES,
     },
     {
-      heading: 'What the game stores',
+      heading: 'What we collect',
       paragraphs: [
-        'The player name you type, your coins, daily streak and settings are saved on your device. We do not receive them, and the game needs no account.',
-        'If Android backup is on, Android may include them in your own Google account backup. Removing the app deletes the copy on your device.',
+        'We do not collect your personal information through our games. They need no account, and we do not ask for your email address, phone number, contacts, photos or precise location.',
+        'If you email us, we receive your address and message and use them to reply.',
+      ],
+    },
+    {
+      heading: 'What is saved on your device',
+      paragraphs: [
+        'Depending on the game, this can include player names you type, your progress, scores, coins, streaks and settings. It stays on your device and is not sent to us.',
+        'If device backup is on, your phone may include this data in your own Google or Apple account backup. Removing a game deletes the copy on your device.',
       ],
     },
     {
       heading: 'Ads',
-      paragraphs: ['The game shows banner ads from Google AdMob. To show and measure ads, analyse their use and prevent fraud, Google may collect and share the information below. It is encrypted in transit.'],
+      paragraphs: ['Most of our games show ads from Google AdMob. To show and measure ads, analyse their use and prevent fraud, Google may collect and share the information below. It is encrypted in transit. A game that shows no ads does not send this information.'],
       list: [
         'Your IP address, which can be used to estimate your general location.',
-        'Your interactions with the app and its ads, such as launches and taps.',
+        'Your interactions with the game and its ads, such as launches, taps and video views.',
         'Diagnostic information, such as crash logs and performance.',
-        'Device identifiers, such as the Android advertising ID and app set ID.',
+        'Device identifiers, such as the advertising ID and app set ID.',
       ],
       action: { label: 'How Google uses this information', href: 'https://policies.google.com/technologies/partner-sites' },
     },
     {
       heading: 'Your choices',
       paragraphs: [
-        'Where the law requires it, the game asks for your consent before ads load. You can change your answer with "Ad choices" in the exit dialog.',
-        "You can reset or delete your advertising ID in Android's settings, under Privacy and then Ads.",
+        'Where the law requires it, a game asks for your consent before ads load. You can change your answer later under "Ad choices" or "Ad privacy choices" in the game.',
+        "You can reset or delete your advertising ID in your device's settings.",
         `For any question or request about your data, email ${SITE.email}.`,
       ],
-      action: { label: 'Email a privacy request', href: `mailto:${SITE.email}?subject=${encodeURIComponent('Noble Ludo privacy request')}` },
+      action: { label: 'Email a privacy request', href: `mailto:${SITE.email}?subject=${encodeURIComponent('Games privacy request')}` },
     },
     {
       heading: 'Children',
-      paragraphs: [`Noble Ludo is meant for people aged 13 and over. It is not directed at children under 13, and we do not knowingly collect their personal information. If you think a child under 13 has sent us personal information, email ${SITE.email} and we will delete it.`],
+      paragraphs: [`Our games are meant for people aged 13 and over. They are not directed at children under 13, and we do not knowingly collect their personal information. If you think a child under 13 has sent us personal information, email ${SITE.email} and we will delete it.`],
     },
     {
       heading: 'Changes to this policy',
-      paragraphs: ['We may update this policy from time to time. The date at the top shows when it last changed.'],
+      paragraphs: ['We may update this policy, for example when we release a new game. The date at the top shows when it last changed.'],
     },
   ],
 };
 
-const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS, 'ludo-privacy': LUDO_PRIVACY };
+const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS, 'games-privacy': GAMES_PRIVACY };
 
 /** Privacy policies and terms, chosen by the route's `doc` data value. */
 @Component({
