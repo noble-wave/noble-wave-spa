@@ -22,6 +22,8 @@ interface LegalDoc {
   /** The other legal document, linked at the bottom of the page. */
   readonly other: { readonly label: string; readonly path: string };
   readonly path: string;
+  /** When this document last changed, if different from `UPDATED`. */
+  readonly updated?: string;
   readonly sections: readonly Section[];
 }
 
@@ -127,9 +129,65 @@ const TERMS: LegalDoc = {
   ],
 };
 
-const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS };
+/** Privacy policy for the Noble Ludo Android game. Google Play links to this page, so keep its address stable. */
+const LUDO_PRIVACY: LegalDoc = {
+  title: 'Noble Ludo Privacy Policy',
+  headline: ['Noble Ludo', 'Privacy Policy'],
+  path: '/ludo/privacy',
+  updated: 'December 2026',
+  other: { label: 'website Privacy Policy', path: '/privacy' },
+  highlights: [
+    'No account needed.',
+    'Your name, coins and settings are saved on your device.',
+    'The game shows ads from Google AdMob.',
+  ],
+  intro: `This policy explains what information the Noble Ludo Android game uses, how its ads work, and the choices you have.`,
+  sections: [
+    {
+      heading: 'Who we are',
+      paragraphs: [`Noble Ludo is made by ${SITE.name}, a software company based in ${SITE.location}. You can reach us at ${SITE.email}.`],
+    },
+    {
+      heading: 'What the game stores',
+      paragraphs: [
+        'The player name you type, your coins, daily streak and settings are saved on your device. We do not receive them, and the game needs no account.',
+        'If Android backup is on, Android may include them in your own Google account backup. Removing the app deletes the copy on your device.',
+      ],
+    },
+    {
+      heading: 'Ads',
+      paragraphs: ['The game shows banner ads from Google AdMob. To show and measure ads, analyse their use and prevent fraud, Google may collect and share the information below. It is encrypted in transit.'],
+      list: [
+        'Your IP address, which can be used to estimate your general location.',
+        'Your interactions with the app and its ads, such as launches and taps.',
+        'Diagnostic information, such as crash logs and performance.',
+        'Device identifiers, such as the Android advertising ID and app set ID.',
+      ],
+      action: { label: 'How Google uses this information', href: 'https://policies.google.com/technologies/partner-sites' },
+    },
+    {
+      heading: 'Your choices',
+      paragraphs: [
+        'Where the law requires it, the game asks for your consent before ads load. You can change your answer with "Ad choices" in the exit dialog.',
+        "You can reset or delete your advertising ID in Android's settings, under Privacy and then Ads.",
+        `For any question or request about your data, email ${SITE.email}.`,
+      ],
+      action: { label: 'Email a privacy request', href: `mailto:${SITE.email}?subject=${encodeURIComponent('Noble Ludo privacy request')}` },
+    },
+    {
+      heading: 'Children',
+      paragraphs: [`Noble Ludo is meant for people aged 13 and over. It is not directed at children under 13, and we do not knowingly collect their personal information. If you think a child under 13 has sent us personal information, email ${SITE.email} and we will delete it.`],
+    },
+    {
+      heading: 'Changes to this policy',
+      paragraphs: ['We may update this policy from time to time. The date at the top shows when it last changed.'],
+    },
+  ],
+};
 
-/** Privacy policy and terms, chosen by the route's `doc` data value. */
+const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS, 'ludo-privacy': LUDO_PRIVACY };
+
+/** Privacy policies and terms, chosen by the route's `doc` data value. */
 @Component({
   selector: 'nw-legal',
   imports: [RouterLink, Icon],
@@ -142,7 +200,7 @@ const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS };
           <h1 class="h-display mt-5 max-w-3xl">{{ d.headline[0] }} <span class="gradient-text">{{ d.headline[1] }}</span></h1>
           <p class="lead mt-6">{{ d.intro }}</p>
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-            <span class="flex items-center gap-2"><nw-icon name="clock" [size]="16" /> Last updated {{ updated }}</span>
+            <span class="flex items-center gap-2"><nw-icon name="clock" [size]="16" /> Last updated {{ d.updated ?? updated }}</span>
           </div>
         </div>
       </section>

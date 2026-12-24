@@ -27,6 +27,7 @@ const routes = [
   ['/about', '0.6'],
   ['/contact', '0.6'],
   ['/privacy', '0.3'],
+  ['/ludo/privacy', '0.3'],
   ['/terms', '0.3'],
 ];
 
