@@ -36,6 +36,7 @@ ${PRODUCTS.map(product).join('\n\n')}
 - [About](${SITE.url}/about): who we are and how we work
 - [Contact](${SITE.url}/contact): email, phone and WhatsApp
 - [Privacy Policy](${SITE.url}/privacy)
+- [Games Privacy Policy](${SITE.url}/games/privacy)
 - [Terms of Service](${SITE.url}/terms)
 
 ## Frequently asked questions
