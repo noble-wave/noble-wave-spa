@@ -17,6 +17,10 @@
     <script type="module" src="https://launcher.noble-wave.com/v1/noble-launcher.js"></script>
   </head>
   <body>
+    <!-- email_off stops Cloudflare rewriting email addresses in the prerendered page:
+         Angular then hydrated over the rewrite and showed the address twice. -->
+    <!--email_off-->
     <app-root></app-root>
+    <!--/email_off-->
   </body>
 </html>
