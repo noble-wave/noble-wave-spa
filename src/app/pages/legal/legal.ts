@@ -142,6 +142,8 @@ const GAMES = [
   'Noble Pool',
   'Noble Water Sort',
   'Noble Words',
+  'Noble Glowtide',
+  'Noble Lettervine',
 ] as const;
 
 /** One privacy policy for all our games. Google Play links to this page, so keep its address stable. */
@@ -179,7 +181,7 @@ const GAMES_PRIVACY: LegalDoc = {
     },
     {
       heading: 'Ads',
-      paragraphs: ['Most of our games show ads from Google AdMob. To show and measure ads, analyse their use and prevent fraud, Google may collect and share the information below. It is encrypted in transit. A game that shows no ads does not send this information.'],
+      paragraphs: ['Most of our games show ads from Google AdMob. To show and measure ads, analyse their use and prevent fraud, Google may collect and share the information below. It is encrypted in transit. A game that shows no ads does not send this information. In Noble Glowtide and Noble Lettervine the only ads are videos you choose to watch for coins; to have one ready, the game may request it once your coins run low.'],
       list: [
         'Your IP address, which can be used to estimate your general location.',
         'Your interactions with the game and its ads, such as launches, taps and video views.',
