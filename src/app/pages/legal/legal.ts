@@ -208,7 +208,62 @@ const GAMES_PRIVACY: LegalDoc = {
   ],
 };
 
-const DOCS: Record<string, LegalDoc> = { privacy: PRIVACY, terms: TERMS, 'games-privacy': GAMES_PRIVACY };
+/** Noble Scribe's policy. Google Play links to this page, so keep its address stable. */
+const SCRIBE_PRIVACY: LegalDoc = {
+  title: 'Noble Scribe Privacy Policy',
+  headline: ['Noble Scribe', 'Privacy Policy'],
+  path: '/scribe/privacy',
+  updated: 'December 2026',
+  other: { label: 'website Privacy Policy', path: '/privacy' },
+  highlights: [
+    'No account, no adverts and no analytics.',
+    'Your notes are stored on your device.',
+    'Text leaves it only through features you set up or use.',
+  ],
+  intro: `This policy covers Noble Scribe, the voice-first notes and tasks app made by ${SITE.name}. ${SITE.name} receives nothing from the app.`,
+  sections: [
+    {
+      heading: 'What stays on your device',
+      paragraphs: ["Notes, tasks, lists, events, projects, reminders, chats and settings are stored in the app's private storage. Keys for AI servers are kept in Android's protected key store. Android's cloud backup is turned off for this app."],
+    },
+    {
+      heading: 'What can leave your device',
+      paragraphs: ['Only the following, and only when you set up or use the feature:'],
+      list: [
+        'An AI server you set up receives the note or question you give, project names, matching items and chat messages. Its operator decides what it keeps.',
+        'A web search service you set up receives your message as the search when "Web" is on in a chat.',
+        'Links you write in a chat are fetched from their site.',
+        'When you download a model, the site holding it, such as Hugging Face, sees your internet address. Your notes are not sent.',
+        "Unless you choose an on-device speech model, your phone's speech service turns your speech into text and may send the audio to its maker.",
+        '"Report answer" opens an email draft containing the AI answer. It reaches us only if you send it.',
+      ],
+    },
+    {
+      heading: 'Permissions',
+      paragraphs: ['The microphone is used to dictate, only while the listening screen is open. Notifications and alarms are used for reminders you set. Internet access is used for the items above.'],
+    },
+    {
+      heading: 'Keeping and deleting',
+      paragraphs: ['Your data stays until you delete it in the app or uninstall the app. We hold none of it. If you email us, we use your address and message to reply, and delete them when you ask.'],
+      action: { label: 'Email a privacy request', href: `mailto:${SITE.email}?subject=${encodeURIComponent('Noble Scribe privacy request')}` },
+    },
+    {
+      heading: 'Children',
+      paragraphs: ['The app is not directed at children under 13.'],
+    },
+    {
+      heading: 'Changes to this policy',
+      paragraphs: ['We may update this policy from time to time. The date at the top shows when it last changed.'],
+    },
+  ],
+};
+
+const DOCS: Record<string, LegalDoc> = {
+  privacy: PRIVACY,
+  terms: TERMS,
+  'games-privacy': GAMES_PRIVACY,
+  'scribe-privacy': SCRIBE_PRIVACY,
+};
 
 /** Privacy policies and terms, chosen by the route's `doc` data value. */
 @Component({

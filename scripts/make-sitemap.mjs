@@ -28,6 +28,7 @@ const routes = [
   ['/contact', '0.6'],
   ['/privacy', '0.3'],
   ['/games/privacy', '0.3'],
+  ['/scribe/privacy', '0.3'],
   ['/terms', '0.3'],
 ];
 

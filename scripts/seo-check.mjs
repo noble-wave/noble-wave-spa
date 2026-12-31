@@ -12,6 +12,7 @@ const pages = [
   ['/contact', 'contact/index.html'],
   ['/privacy', 'privacy/index.html'],
   ['/games/privacy', 'games/privacy/index.html'],
+  ['/scribe/privacy', 'scribe/privacy/index.html'],
   ['/terms', 'terms/index.html'],
 ];
 

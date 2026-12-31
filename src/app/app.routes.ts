@@ -27,6 +27,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
       },
       {
+        path: 'scribe/privacy',
+        data: { doc: 'scribe-privacy' },
+        loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
+      },
+      {
         path: 'terms',
         data: { doc: 'terms' },
         loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),

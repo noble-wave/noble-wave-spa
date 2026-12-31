@@ -37,6 +37,7 @@ ${PRODUCTS.map(product).join('\n\n')}
 - [Contact](${SITE.url}/contact): email, phone and WhatsApp
 - [Privacy Policy](${SITE.url}/privacy)
 - [Games Privacy Policy](${SITE.url}/games/privacy)
+- [Noble Scribe Privacy Policy](${SITE.url}/scribe/privacy)
 - [Terms of Service](${SITE.url}/terms)
 
 ## Frequently asked questions
