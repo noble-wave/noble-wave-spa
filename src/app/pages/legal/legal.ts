@@ -215,7 +215,7 @@ const SCRIBE_PRIVACY: LegalDoc = {
   title: 'Noble Scribe Privacy Policy',
   headline: ['Noble Scribe', 'Privacy Policy'],
   path: '/scribe/privacy',
-  updated: 'December 2026',
+  updated: 'January 2027',
   other: { label: 'website Privacy Policy', path: '/privacy' },
   highlights: [
     'No account, no adverts and no analytics.',
@@ -230,11 +230,12 @@ const SCRIBE_PRIVACY: LegalDoc = {
     },
     {
       heading: 'What can leave your device',
-      paragraphs: ['Only the following, and only when you set up or use the feature:'],
+      paragraphs: ['Only the following:'],
       list: [
         'An AI server you set up receives the note or question you give, project names, matching items and chat messages. Its operator decides what it keeps.',
         'A web search service you set up receives your message as the search when "Web" is on in a chat.',
         'Links you write in a chat are fetched from their site.',
+        'A copy installed from Google Play asks it for a newer version when the app starts. Ratings and updates are handled by Google Play.',
         'When you download a model, the site holding it, such as Hugging Face, sees your internet address. Your notes are not sent.',
         "Unless you choose an on-device speech model, your phone's speech service turns your speech into text and may send the audio to its maker.",
         '"Report answer" opens an email draft containing the AI answer. It reaches us only if you send it.',
